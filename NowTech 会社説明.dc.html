@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="./image-slot.js"></script>
+<style>
+  body { margin: 0; background: #04090f; }
+  a { color: #5ce6d8; }
+  a:hover { color: #9d8cff; }
+  @keyframes riseIn { from { opacity: 0; transform: translate3d(0, 34px, -60px); } to { opacity: 1; transform: none; } }
+  @keyframes wipeIn { from { opacity: 0; transform: scaleX(0); } to { opacity: 1; transform: scaleX(1); } }
+  @keyframes floatY { 0%,100% { transform: translateY(-14px); } 50% { transform: translateY(14px); } }
+  @keyframes spinSlow { to { transform: rotate(360deg); } }
+  @keyframes pulseGlow { 0%,100% { opacity: .35; } 50% { opacity: .9; } }
+  @keyframes scanline { 0% { transform: translateY(-20%); } 100% { transform: translateY(120%); } }
+  @keyframes maskUp { from { transform: translateY(112%); } to { transform: none; } }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  [data-a] { opacity: 0; }
+  section[data-deck-active] [data-a] { animation: riseIn .8s cubic-bezier(.16,.84,.24,1) both; }
+  section[data-deck-active] [data-a="2"] { animation-delay: .10s; }
+  section[data-deck-active] [data-a="3"] { animation-delay: .20s; }
+  section[data-deck-active] [data-a="4"] { animation-delay: .30s; }
+  section[data-deck-active] [data-a="5"] { animation-delay: .40s; }
+  section[data-deck-active] [data-a="6"] { animation-delay: .50s; }
+  section[data-deck-active] [data-a="7"] { animation-delay: .60s; }
+  section[data-deck-active] [data-w] { animation: wipeIn .9s cubic-bezier(.16,.84,.24,1) both; transform-origin: left center; }
+  [data-m] { overflow: hidden; display: block; }
+  [data-m] > span { display: block; transform: translateY(112%); }
+  section[data-deck-active] [data-m] > span { animation: maskUp 1s cubic-bezier(.16,.84,.24,1) both; }
+  section[data-deck-active] [data-m="2"] > span { animation-delay: .10s; }
+</style>
+</helmet>
+<x-import component-from-global-scope="deck-stage" from="./deck-stage.js" width="1920" height="1080" hint-size="100%,100%">
+
+<section data-label="表紙" data-speaker-notes="本日はお時間をいただきありがとうございます。まず会社の説明をさせてください。" style="box-sizing:border-box; overflow:hidden; font-family:'Noto Sans JP',sans-serif; color:#eaf6f8; background:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px) 0 0/80px 80px, linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px) 0 0/80px 80px, radial-gradient(1300px 800px at 12% -15%, rgba(92,230,216,.20), transparent 60%), radial-gradient(1000px 700px at 100% 115%, rgba(157,140,255,.24), transparent 60%), #04090f;">
+  <div style="position:absolute; inset:0; overflow:hidden;">
+    <div style="position:absolute; right:-160px; top:120px; width:820px; height:820px; border-radius:50%; border:1px solid rgba(92,230,216,.22); animation:spinSlow 46s linear infinite;"></div>
+    <div style="position:absolute; right:20px; top:300px; width:460px; height:460px; border-radius:50%; background:radial-gradient(circle at 35% 30%, rgba(157,140,255,.45), rgba(92,230,216,.16) 55%, transparent 70%); filter:blur(2px); animation:floatY 11s ease-in-out infinite;"></div>
+    <div style="position:absolute; left:0; right:0; top:0; height:220px; background:linear-gradient(180deg, rgba(92,230,216,.10), transparent); animation:scanline 9s linear infinite;"></div>
+    <div style="position:absolute; left:0; right:0; bottom:52px; overflow:hidden; opacity:.42;">
+      <div style="display:flex; width:max-content; animation:marquee 26s linear infinite; font-family:'Space Grotesk',sans-serif; font-size:34px; letter-spacing:.22em; color:#5ce6d8; white-space:nowrap; gap:64px;">
+        <span>NOWTECH — SERVICENOW — NOWTECH — SERVICENOW —</span>
+        <span>NOWTECH — SERVICENOW — NOWTECH — SERVICENOW —</span>
+        <span>NOWTECH — SERVICENOW — NOWTECH — SERVICENOW —</span>
+        <span>NOWTECH — SERVICENOW — NOWTECH — SERVICENOW —</span>
+      </div>
+    </div>
+  </div>
+  <div style="position:absolute; inset:0; padding:120px 110px 90px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; gap:44px;">
+    <div data-a="1" style="display:flex; align-items:center; gap:20px; font-family:'Space Grotesk',sans-serif; font-size:28px; letter-spacing:.32em; color:#5ce6d8;">
+      <span style="width:64px; height:2px; background:#5ce6d8; display:block;"></span>
+      <span>NOWTECH INC.</span>
+    </div>
+    <h1 data-m="2" style="margin:0; font-size:132px; line-height:1.12; font-weight:900; letter-spacing:-.02em; max-width:1250px;"><span>NowTech会社概要</span></h1>
+    <p data-a="3" style="margin:0; font-size:44px; font-weight:500; color:rgba(234,246,248,.72);">（2026年度）</p>
+    <div data-a="4" style="display:flex; align-items:center; gap:32px; margin-top:28px;">
+      <div style="width:200px; height:76px;"><image-slot id="cover-logo-syslab" shape="rounded" radius="10" fit="contain" placeholder="シスラボ ロゴ"></image-slot></div>
+      <div style="width:200px; height:76px;"><image-slot id="cover-logo-respawn" shape="rounded" radius="10" fit="contain" placeholder="Respawn ロゴ"></image-slot></div>
+    </div>
+  </div>
+</section>
+
+<section data-label="章 NowTechとは？" data-speaker-notes="まずは会社そのものについて。" style="box-sizing:border-box; overflow:hidden; font-family:'Noto Sans JP',sans-serif; color:#eaf6f8; background:radial-gradient(900px 700px at 20% 50%, rgba(92,230,216,.22), transparent 60%), #04090f;">
+  <div style="position:absolute; inset:0; overflow:hidden;">
+    <div style="position:absolute; left:44%; top:-220px; width:1100px; height:1100px; border-radius:50%; border:1px solid rgba(157,140,255,.22); animation:spinSlow 60s linear infinite;"></div>
+    <div style="position:absolute; right:180px; bottom:120px; width:300px; height:300px; border-radius:50%; background:radial-gradient(circle at 40% 35%, rgba(92,230,216,.40), transparent 68%); animation:floatY 13s ease-in-out infinite;"></div>
+  </div>
+  <div style="position:absolute; inset:0; padding:100px 110px 80px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; gap:36px;">
+    <span data-a="1" style="font-family:'Space Grotesk',sans-serif; font-size:200px; line-height:1; font-weight:700; color:transparent; -webkit-text-stroke:2px rgba(92,230,216,.55);">01</span>
+    <h2 data-m="2" style="margin:0; font-size:104px; line-height:1.2; font-weight:900; letter-spacing:-.02em;"><span>NowTechとは？</span></h2>
+  </div>
+</section>
+
+<section data-label="設立の背景" data-speaker-notes="2025年、シスラボとRespawnが出会って共同で立ち上げた会社です。" style="box-sizing:border-box; overflow:hidden; font-family:'Noto Sans JP',sans-serif; color:#eaf6f8; background:radial-gradient(1000px 700px at 90% 10%, rgba(157,140,255,.18), transparent 60%), #060e15;">
+  <div style="position:absolute; inset:0; padding:100px 110px 80px; box-sizing:border-box; display:flex; flex-direction:column;">
+    <h2 data-a="1" style="margin:0 0 20px; font-size:64px; font-weight:900; letter-spacing:-.01em;">設立の背景</h2>
+    <div data-w="1" style="height:2px; background:linear-gradient(90deg,#5ce6d8,rgba(157,140,255,.2)); margin-bottom:70px;"></div>
+    <div style="display:grid; grid-template-columns:1.05fr 1fr; gap:80px; align-items:center; flex:1;">
+      <div style="display:flex; align-items:center; gap:36px;">
+        <div data-a="2" style="flex:1; display:flex; flex-direction:column; align-items:center; gap:32px; padding:48px 36px; box-sizing:border-box; text-align:center; border-radius:20px; border:1px solid rgba(120,240,235,.22); background:linear-gradient(160deg, rgba(92,230,216,.12), rgba(255,255,255,.02)); box-shadow:0 40px 70px -40px rgba(0,0,0,.9); transform:perspective(1200px) rotateY(6deg);">
+          <div style="width:100%; height:150px;"><image-slot id="logo-syslab" shape="rounded" radius="12" fit="contain" placeholder="シスラボ ロゴ"></image-slot></div>
+          <div style="font-size:34px; font-weight:700; line-height:1.5;">（株）シスラボ</div>
+        </div>
+        <span data-a="3" style="font-family:'Space Grotesk',sans-serif; font-size:76px; color:#5ce6d8; animation:pulseGlow 3.4s ease-in-out infinite;">×</span>
+        <div data-a="4" style="flex:1; display:flex; flex-direction:column; align-items:center; gap:32px; padding:48px 36px; box-sizing:border-box; text-align:center; border-radius:20px; border:1px solid rgba(157,140,255,.28); background:linear-gradient(160deg, rgba(157,140,255,.14), rgba(255,255,255,.02)); box-shadow:0 40px 70px -40px rgba(0,0,0,.9); transform:perspective(1200px) rotateY(-6deg);">
+          <div style="width:100%; height:150px;"><image-slot id="logo-respawn" shape="rounded" radius="12" fit="contain" placeholder="Respawn ロゴ"></image-slot></div>
+          <div style="font-size:34px; font-weight:700; line-height:1.5;">（株）Respawn</div>
+        </div>
+      </div>
+      <p data-a="5" style="margin:0; font-size:36px; line-height:1.9; text-wrap:pretty;">2025年に（株）シスラボと（株）Respawnが出会い、業界に対して同じ課題感を持っていることから、「一緒にワクワクできることをしたい」という想いで共同で立ち上げた会社が株式会社NowTechです。</p>
+    </div>
+  </div>
+</section>
+
+<section data-label="事業概要①" data-speaker-notes="事業はServiceNow支援に特化しています。" style="box-sizing:border-box; overflow:hidden; font-family:'Noto Sans JP',sans-serif; color:#eaf6f8; background:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/80px 80px, linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px) 0 0/80px 80px, radial-gradient(1000px 700px at 10% 100%, rgba(92,230,216,.18), transparent 60%), #04090f;">
+  <div style="position:absolute; inset:0; padding:100px 110px 80px; box-sizing:border-box; display:flex; flex-direction:column;">
+    <h2 data-a="1" style="margin:0 0 20px; font-size:64px; font-weight:900;">事業概要①</h2>
+    <div data-w="1" style="height:2px; background:linear-gradient(90deg,#5ce6d8,rgba(157,140,255,.2)); margin-bottom:56px;"></div>
+    <p data-a="2" style="margin:0 0 68px; font-size:42px; font-weight:700; color:rgba(234,246,248,.88);">NowTechは「ServiceNow支援」に特化した会社です！</p>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:40px; flex:1;">
+      <div data-a="3" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:34px; padding:52px 44px; box-sizing:border-box; border-radius:22px; border:1px solid rgba(120,240,235,.22); background:linear-gradient(165deg, rgba(92,230,216,.12), rgba(157,140,255,.04)); box-shadow:0 50px 80px -45px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.10);">
+        <span style="width:120px; height:120px; border-radius:50%; border:2px solid rgba(92,230,216,.45); display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-size:40px; color:#5ce6d8;">01</span>
+        <span style="font-size:48px; font-weight:700;">導入支援</span>
+      </div>
+      <div data-a="4" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:34px; padding:52px 44px; box-sizing:border-box; border-radius:22px; border:1px solid rgba(120,240,235,.22); background:linear-gradient(165deg, rgba(92,230,216,.12), rgba(157,140,255,.04)); box-shadow:0 50px 80px -45px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.10);">
+        <span style="width:120px; height:120px; border-radius:50%; border:2px solid rgba(92,230,216,.45); display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-size:40px; color:#5ce6d8;">02</span>
+        <span style="font-size:48px; font-weight:700;">開発支援</span>
+      </div>
+      <div data-a="5" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:34px; padding:52px 44px; box-sizing:border-box; border-radius:22px; border:1px solid rgba(120,240,235,.22); background:linear-gradient(165deg, rgba(92,230,216,.12), rgba(157,140,255,.04)); box-shadow:0 50px 80px -45px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.10);">
+        <span style="width:120px; height:120px; border-radius:50%; border:2px solid rgba(92,230,216,.45); display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-size:40px; color:#5ce6d8;">03</span>
+        <span style="font-size:48px; font-weight:700;">内製化支援</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="事業概要②" data-speaker-notes="未経験人材を教育する前提の会社です。" style="box-sizing:border-box; overflow:hidden; font-family:'Noto Sans JP',sans-serif; color:#eaf6f8; background:radial-gradient(1000px 700px at 95% 0%, rgba(157,140,255,.20), transparent 60%), #060e15;">
+  <div style="position:absolute; inset:0; padding:100px 110px 80px; box-sizing:border-box; display:flex; flex-direction:column;">
+    <h2 data-a="1" style="margin:0 0 20px; font-size:64px; font-weight:900;">事業概要②</h2>
+    <div data-w="1" style="height:2px; background:linear-gradient(90deg,#9d8cff,rgba(92,230,216,.2)); margin-bottom:56px;"></div>
+    <p data-a="2" style="margin:0 0 68px; font-size:42px; font-weight:700; color:rgba(234,246,248,.88);">NowTechは未経験人材を教育する前提の会社です！</p>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:40px; flex:1;">
+      <div data-a="3" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:34px; padding:52px 44px; box-sizing:border-box; border-radius:22px; border:1px solid rgba(157,140,255,.26); background:linear-gradient(165deg, rgba(157,140,255,.14), rgba(92,230,216,.04)); box-shadow:0 50px 80px -45px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.10);">
+        <span style="width:120px; height:120px; border-radius:50%; border:2px solid rgba(157,140,255,.5); display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-size:40px; color:#9d8cff;">01</span>
+        <span style="font-size:48px; font-weight:700;">エンジニア研修</span>
+      </div>
+      <div data-a="4" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:34px; padding:52px 44px; box-sizing:border-box; border-radius:22px; border:1px solid rgba(157,140,255,.26); background:linear-gradient(165deg, rgba(157,140,255,.14), rgba(92,230,216,.04)); box-shadow:0 50px 80px -45px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.10);">
+        <span style="width:120px; height:120px; border-radius:50%; border:2px solid rgba(157,140,255,.5); display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-size:40px; color:#9d8cff;">02</span>
+        <span style="font-size:48px; font-weight:700;">OJT</span>
+      </div>
+      <div data-a="5" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:34px; padding:52px 44px; box-sizing:border-box; border-radius:22px; border:1px solid rgba(157,140,255,.26); background:linear-gradient(165deg, rgba(157,140,255,.14), rgba(92,230,216,.04)); box-shadow:0 50px 80px -45px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.10);">
+        <span style="width:120px; height:120px; border-radius:50%; border:2px solid rgba(157,140,255,.5); display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-size:40px; color:#9d8cff;">03</span>
+        <span style="font-size:48px; font-weight:700;">資格取得支援</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="目指しているもの" data-speaker-notes="目標は国内No.1です。" style="box-sizing:border-box; overflow:hidden; font-family:'Noto Sans JP',sans-serif; color:#eaf6f8; background:radial-gradient(1200px 900px at 50% 120%, rgba(92,230,216,.26), transparent 62%), #04090f;">
+  <div style="position:absolute; inset:0; overflow:hidden;">
+    <div style="position:absolute; left:50%; top:50%; width:1400px; height:1400px; margin:-700px 0 0 -700px; border-radius:50%; border:1px solid rgba(92,230,216,.14); animation:spinSlow 70s linear infinite;"></div>
+    <div style="position:absolute; left:50%; top:50%; width:900px; height:900px; margin:-450px 0 0 -450px; border-radius:50%; border:1px dashed rgba(157,140,255,.20); animation:spinSlow 40s linear infinite reverse;"></div>
+  </div>
+  <div style="position:absolute; inset:0; padding:100px 110px 80px; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:48px; text-align:center;">
+    <h2 data-a="1" style="margin:0; font-size:56px; font-weight:700; color:rgba(234,246,248,.72);">目指しているもの</h2>
+    <p data-a="2" style="margin:0; font-size:52px; font-weight:500; color:rgba(234,246,248,.86);">ServiceNow専業会社として</p>
+    <p data-a="3" style="margin:0; font-size:190px; line-height:.95; font-weight:900; letter-spacing:-.03em; background:linear-gradient(100deg,#eaf6f8,#5ce6d8 45%,#9d8cff); -webkit-background-clip:text; background-clip:text; color:transparent;">国内No.1</p>
+  </div>
+</section>
+
+<section data-label="大切にしていること" data-speaker-notes="ワクワクと余白。この2つを大切にしています。" style="box-sizing:border-box; overflow:hidden; font-family:'Noto Sans JP',sans-serif; color:#eaf6f8; background:radial-gradient(900px 700px at 0% 0%, rgba(157,140,255,.20), transparent 60%), radial-gradient(900px 700px at 100% 100%, rgba(92,230,216,.18), transparent 60%), #060e15;">
+  <div style="position:absolute; inset:0; padding:100px 110px 80px; box-sizing:border-box; display:flex; flex-direction:column;">
+    <h2 data-a="1" style="margin:0 0 20px; font-size:64px; font-weight:900;">大切にしていること</h2>
+    <div data-w="1" style="height:2px; background:linear-gradient(90deg,#5ce6d8,rgba(157,140,255,.2)); margin-bottom:64px;"></div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:48px; flex:1;">
+      <div data-a="2" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:30px; padding:64px 56px; box-sizing:border-box; border-radius:26px; border:1px solid rgba(120,240,235,.24); background:linear-gradient(160deg, rgba(92,230,216,.14), rgba(255,255,255,.02)); box-shadow:0 60px 90px -50px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.12); transform:perspective(1400px) rotateY(4deg);">
+        <span style="font-family:'Space Grotesk',sans-serif; font-size:24px; letter-spacing:.3em; color:#5ce6d8;">WAKUWAKU</span>
+        <h3 style="margin:0; font-size:120px; font-weight:900; letter-spacing:-.02em;">ワクワク</h3>
+      </div>
+      <div data-a="3" style="display:flex; flex-direction:column; align-items:center; justify-content:center; gap:30px; padding:64px 56px; box-sizing:border-box; border-radius:26px; border:1px solid rgba(157,140,255,.28); background:linear-gradient(160deg, rgba(157,140,255,.14), rgba(255,255,255,.02)); box-shadow:0 60px 90px -50px rgba(0,0,0,.95), inset 0 1px 0 rgba(255,255,255,.12); transform:perspective(1400px) rotateY(-4deg);">
+        <span style="font-family:'Space Grotesk',sans-serif; font-size:24px; letter-spacing:.3em; color:#9d8cff;">YOHAKU</span>
+        <h3 style="margin:0; font-size:120px; font-weight:900; letter-spacing:-.02em;">余白</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="Yohaku Time" data-speaker-notes="余白タイムは業務以外のことをする時間です。ご飯を食べに行ったり、話をしたり。" style="box-sizing:border-box; overflow:hidden; font-family:'Noto Sans JP',sans-serif; color:#eaf6f8; background:radial-gradient(1100px 800px at 80% 20%, rgba(157,140,255,.22), transparent 60%), #04090f;">
+  <div style="position:absolute; inset:0; overflow:hidden;">
+    <div style="position:absolute; left:-140px; bottom:-180px; width:700px; height:700px; border-radius:50%; background:radial-gradient(circle at 45% 40%, rgba(92,230,216,.30), transparent 68%); animation:floatY 15s ease-in-out infinite;"></div>
+  </div>
+  <div style="position:absolute; inset:0; padding:100px 110px 80px; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:48px; text-align:center;">
+    <h2 data-m="1" style="margin:0; font-family:'Space Grotesk',sans-serif; font-size:150px; line-height:1.15; font-weight:700; letter-spacing:-.02em;"><span>Yohaku Time</span></h2>
+    <p data-a="2" style="margin:0; font-size:40px; line-height:1.8; color:rgba(234,246,248,.78); max-width:1250px; text-wrap:pretty;">業務以外のことをする時間です。ご飯を食べに行ったり、お話をしたり。</p>
+  </div>
+</section>
+
+<section data-label="章 ServiceNowとは？" data-speaker-notes="次に、ServiceNowそのものについて。" style="box-sizing:border-box; overflow:hidden; font-family:'Noto Sans JP',sans-serif; color:#eaf6f8; background:radial-gradient(900px 700px at 20% 50%, rgba(157,140,255,.24), transparent 60%), #04090f;">
+  <div style="position:absolute; inset:0; overflow:hidden;">
+    <div style="position:absolute; left:44%; top:-220px; width:1100px; height:1100px; border-radius:50%; border:1px solid rgba(92,230,216,.20); animation:spinSlow 60s linear infinite;"></div>
+    <div style="position:absolute; right:180px; bottom:120px; width:300px; height:300px; border-radius:50%; background:radial-gradient(circle at 40% 35%, rgba(157,140,255,.42), transparent 68%); animation:floatY 13s ease-in-out infinite;"></div>
+  </div>
+  <div style="position:absolute; inset:0; padding:100px 110px 80px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; gap:36px;">
+    <span data-a="1" style="font-family:'Space Grotesk',sans-serif; font-size:200px; line-height:1; font-weight:700; color:transparent; -webkit-text-stroke:2px rgba(157,140,255,.60);">02</span>
+    <h2 data-m="2" style="margin:0; font-size:104px; line-height:1.2; font-weight:900; letter-spacing:-.02em;"><span>ServiceNowとは？</span></h2>
+  </div>
+</section>
+
+<section data-label="ServiceNowとは" data-speaker-notes="企業の中の業務を管理・効率化・自動化するクラウドサービスです。" style="box-sizing:border-box; overflow:hidden; font-family:'Noto Sans JP',sans-serif; color:#eaf6f8; background:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/80px 80px, linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px) 0 0/80px 80px, radial-gradient(1000px 700px at 100% 0%, rgba(92,230,216,.18), transparent 60%), #060e15;">
+  <div style="position:absolute; inset:0; padding:96px 110px 80px; box-sizing:border-box; display:flex; flex-direction:column;">
+    <h2 data-a="1" style="margin:0 0 20px; font-size:64px; font-weight:900;">ServiceNowとは</h2>
+    <div data-w="1" style="height:2px; background:linear-gradient(90deg,#5ce6d8,rgba(157,140,255,.2)); margin-bottom:44px;"></div>
+    <p data-a="2" style="margin:0 0 20px; font-size:36px; line-height:1.75; max-width:1560px; color:rgba(234,246,248,.84); text-wrap:pretty;">ServiceNowは、企業の中で発生するさまざまな業務を管理・効率化・自動化するためのクラウドサービスです。</p>
+    <p data-a="3" style="margin:0 0 40px; font-size:32px; color:#5ce6d8;">こういった業務を楽にしていくことができます！</p>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); grid-template-rows:1fr 1fr; gap:24px; flex:1;">
+      <div data-a="4" style="display:flex; align-items:center; padding:0 34px; box-sizing:border-box; border-radius:16px; border:1px solid rgba(120,240,235,.18); background:rgba(92,230,216,.07); font-size:30px; font-weight:500;">業務改善のためのアプリ開発</div>
+      <div data-a="4" style="display:flex; align-items:center; padding:0 34px; box-sizing:border-box; border-radius:16px; border:1px solid rgba(120,240,235,.18); background:rgba(92,230,216,.07); font-size:30px; font-weight:500;">ナレッジ管理</div>
+      <div data-a="5" style="display:flex; align-items:center; padding:0 34px; box-sizing:border-box; border-radius:16px; border:1px solid rgba(120,240,235,.18); background:rgba(92,230,216,.07); font-size:30px; font-weight:500;">資産管理</div>
+      <div data-a="5" style="display:flex; align-items:center; padding:0 34px; box-sizing:border-box; border-radius:16px; border:1px solid rgba(120,240,235,.18); background:rgba(92,230,216,.07); font-size:30px; font-weight:500;">顧客対応</div>
+      <div data-a="6" style="display:flex; align-items:center; padding:0 34px; box-sizing:border-box; border-radius:16px; border:1px solid rgba(157,140,255,.22); background:rgba(157,140,255,.08); font-size:30px; font-weight:500;">人事手続き</div>
+      <div data-a="6" style="display:flex; align-items:center; padding:0 34px; box-sizing:border-box; border-radius:16px; border:1px solid rgba(157,140,255,.22); background:rgba(157,140,255,.08); font-size:30px; font-weight:500;">申請・承認フロー</div>
+      <div data-a="7" style="display:flex; align-items:center; padding:0 34px; box-sizing:border-box; border-radius:16px; border:1px solid rgba(157,140,255,.22); background:rgba(157,140,255,.08); font-size:30px; font-weight:500;">システム障害の管理</div>
+      <div data-a="7" style="display:flex; align-items:center; padding:0 34px; box-sizing:border-box; border-radius:16px; border:1px solid rgba(157,140,255,.22); background:rgba(157,140,255,.08); font-size:30px; font-weight:500;">社員からの問い合わせ対応</div>
+    </div>
+    <p data-a="7" style="margin:40px 0 0; font-size:34px; font-weight:700; color:rgba(234,246,248,.80);">企業の仕事の流れを整えるための業務プラットフォーム</p>
+  </div>
+</section>
+
+<section data-label="市場感" data-speaker-notes="アメリカではFortune500の95％。日本は2020年頃から拡大し、成長率はアメリカを抜いています。" style="box-sizing:border-box; overflow:hidden; font-family:'Noto Sans JP',sans-serif; color:#eaf6f8; background:radial-gradient(1100px 800px at 15% 100%, rgba(92,230,216,.20), transparent 60%), #04090f;">
+  <div style="position:absolute; inset:0; padding:100px 110px 80px; box-sizing:border-box; display:flex; flex-direction:column;">
+    <h2 data-a="1" style="margin:0 0 20px; font-size:64px; font-weight:900;">ServiceNowの市場感</h2>
+    <div data-w="1" style="height:2px; background:linear-gradient(90deg,#5ce6d8,rgba(157,140,255,.2)); margin-bottom:60px;"></div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:56px; flex:1;">
+      <div data-a="2" style="display:flex; flex-direction:column; justify-content:center; gap:26px; padding:56px 52px; box-sizing:border-box; border-radius:24px; border:1px solid rgba(120,240,235,.22); background:linear-gradient(160deg, rgba(92,230,216,.13), rgba(255,255,255,.02)); box-shadow:0 60px 90px -50px rgba(0,0,0,.95);">
+        <span style="font-size:34px; font-weight:700;">アメリカでは</span>
+        <div style="display:flex; align-items:baseline; gap:12px;">
+          <span style="font-family:'Space Grotesk',sans-serif; font-size:180px; line-height:.9; font-weight:700; color:#eaf6f8;">95</span>
+          <span style="font-size:64px; font-weight:700; color:#5ce6d8;">％</span>
+        </div>
+        <p style="margin:0; font-size:28px; line-height:1.7; color:rgba(234,246,248,.72);">Fortune 500（全米上位500社の総収益（売上高）ランキング）の95％が導入していると言われているほど、メジャーなサービスです。</p>
+      </div>
+      <div data-a="3" style="display:flex; flex-direction:column; justify-content:center; gap:26px; padding:56px 52px; box-sizing:border-box; border-radius:24px; border:1px solid rgba(157,140,255,.26); background:linear-gradient(160deg, rgba(157,140,255,.13), rgba(255,255,255,.02)); box-shadow:0 60px 90px -50px rgba(0,0,0,.95);">
+        <span style="font-size:34px; font-weight:700;">日本では</span>
+        <div style="display:flex; align-items:flex-end; gap:18px; height:200px;">
+          <div style="width:64px; height:36%; border-radius:8px 8px 0 0; background:linear-gradient(180deg,#9d8cff,rgba(157,140,255,.25));"></div>
+          <div style="width:64px; height:52%; border-radius:8px 8px 0 0; background:linear-gradient(180deg,#9d8cff,rgba(157,140,255,.25));"></div>
+          <div style="width:64px; height:70%; border-radius:8px 8px 0 0; background:linear-gradient(180deg,#9d8cff,rgba(157,140,255,.25));"></div>
+          <div style="width:64px; height:88%; border-radius:8px 8px 0 0; background:linear-gradient(180deg,#5ce6d8,rgba(92,230,216,.25));"></div>
+          <div style="width:64px; height:100%; border-radius:8px 8px 0 0; background:linear-gradient(180deg,#5ce6d8,rgba(92,230,216,.25)); box-shadow:0 0 40px rgba(92,230,216,.5);"></div>
+        </div>
+        <p style="margin:0; font-size:28px; line-height:1.7; color:rgba(234,246,248,.72);">2020年頃から市場規模が拡大し続けており、現在では売上の成長率はアメリカを抜いています。</p>
+      </div>
+    </div>
+    <p data-a="4" style="margin:44px 0 0; font-size:30px; color:rgba(234,246,248,.60);">最近ではゴールデンタイム帯にCMも…</p>
+  </div>
+</section>
+
+<section data-label="伸びている背景" data-speaker-notes="日本で伸びている背景は4つです。" style="box-sizing:border-box; overflow:hidden; font-family:'Noto Sans JP',sans-serif; color:#eaf6f8; background:radial-gradient(1000px 700px at 100% 100%, rgba(157,140,255,.20), transparent 60%), #060e15;">
+  <div style="position:absolute; inset:0; padding:100px 110px 80px; box-sizing:border-box; display:flex; flex-direction:column;">
+    <h2 data-a="1" style="margin:0 0 20px; font-size:64px; font-weight:900;">日本で伸びている背景</h2>
+    <div data-w="1" style="height:2px; background:linear-gradient(90deg,#5ce6d8,rgba(157,140,255,.2)); margin-bottom:60px;"></div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:36px; flex:1;">
+      <div data-a="2" style="display:flex; align-items:center; gap:44px; padding:44px 56px; box-sizing:border-box; border-radius:22px; border:1px solid rgba(120,240,235,.20); background:linear-gradient(160deg, rgba(92,230,216,.10), rgba(255,255,255,.02)); box-shadow:0 40px 70px -45px rgba(0,0,0,.9);">
+        <span style="font-family:'Space Grotesk',sans-serif; font-size:76px; font-weight:700; color:transparent; -webkit-text-stroke:1.5px rgba(92,230,216,.7);">01</span>
+        <span style="font-size:48px; font-weight:700;">DX需要が高い</span>
+      </div>
+      <div data-a="3" style="display:flex; align-items:center; gap:44px; padding:44px 56px; box-sizing:border-box; border-radius:22px; border:1px solid rgba(120,240,235,.20); background:linear-gradient(160deg, rgba(92,230,216,.10), rgba(255,255,255,.02)); box-shadow:0 40px 70px -45px rgba(0,0,0,.9);">
+        <span style="font-family:'Space Grotesk',sans-serif; font-size:76px; font-weight:700; color:transparent; -webkit-text-stroke:1.5px rgba(92,230,216,.7);">02</span>
+        <span style="font-size:48px; font-weight:700;">AIとの相性が抜群に良い</span>
+      </div>
+      <div data-a="4" style="display:flex; align-items:center; gap:44px; padding:44px 56px; box-sizing:border-box; border-radius:22px; border:1px solid rgba(157,140,255,.24); background:linear-gradient(160deg, rgba(157,140,255,.10), rgba(255,255,255,.02)); box-shadow:0 40px 70px -45px rgba(0,0,0,.9);">
+        <span style="font-family:'Space Grotesk',sans-serif; font-size:76px; font-weight:700; color:transparent; -webkit-text-stroke:1.5px rgba(157,140,255,.8);">03</span>
+        <span style="font-size:48px; font-weight:700;">競合サービスがいない</span>
+      </div>
+      <div data-a="5" style="display:flex; align-items:center; gap:44px; padding:44px 56px; box-sizing:border-box; border-radius:22px; border:1px solid rgba(157,140,255,.24); background:linear-gradient(160deg, rgba(157,140,255,.10), rgba(255,255,255,.02)); box-shadow:0 40px 70px -45px rgba(0,0,0,.9);">
+        <span style="font-family:'Space Grotesk',sans-serif; font-size:76px; font-weight:700; color:transparent; -webkit-text-stroke:1.5px rgba(157,140,255,.8);">04</span>
+        <span style="font-size:48px; font-weight:700;">運用保守コストが安い</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="章 キャリアは？" data-speaker-notes="ここからキャリアの話です。" style="box-sizing:border-box; overflow:hidden; font-family:'Noto Sans JP',sans-serif; color:#eaf6f8; background:radial-gradient(900px 700px at 20% 50%, rgba(92,230,216,.22), transparent 60%), #04090f;">
+  <div style="position:absolute; inset:0; overflow:hidden;">
+    <div style="position:absolute; left:44%; top:-220px; width:1100px; height:1100px; border-radius:50%; border:1px solid rgba(157,140,255,.22); animation:spinSlow 60s linear infinite;"></div>
+    <div style="position:absolute; right:180px; bottom:120px; width:300px; height:300px; border-radius:50%; background:radial-gradient(circle at 40% 35%, rgba(92,230,216,.40), transparent 68%); animation:floatY 13s ease-in-out infinite;"></div>
+  </div>
+  <div style="position:absolute; inset:0; padding:100px 110px 80px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; gap:36px;">
+    <span data-a="1" style="font-family:'Space Grotesk',sans-serif; font-size:200px; line-height:1; font-weight:700; color:transparent; -webkit-text-stroke:2px rgba(92,230,216,.55);">03</span>
+    <h2 data-m="2" style="margin:0; font-size:104px; line-height:1.2; font-weight:900; letter-spacing:-.02em;"><span>キャリアは？</span></h2>
+  </div>
+</section>
+
+<section data-label="ServiceNowのキャリア" data-speaker-notes="市場が未発達なので、未経験から市場価値を作りやすい領域です。" style="box-sizing:border-box; overflow:hidden; font-family:'Noto Sans JP',sans-serif; color:#eaf6f8; background:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/80px 80px, linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px) 0 0/80px 80px, radial-gradient(1000px 700px at 0% 0%, rgba(92,230,216,.18), transparent 60%), #060e15;">
+  <div style="position:absolute; inset:0; padding:100px 110px 80px; box-sizing:border-box; display:flex; flex-direction:column;">
+    <h2 data-a="1" style="margin:0 0 20px; font-size:64px; font-weight:900;">ServiceNowのキャリア</h2>
+    <div data-w="1" style="height:2px; background:linear-gradient(90deg,#5ce6d8,rgba(157,140,255,.2)); margin-bottom:60px;"></div>
+    <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:24px; flex:1;">
+      <div data-a="2" style="display:flex; flex-direction:column; justify-content:space-between; padding:44px 32px; box-sizing:border-box; border-radius:20px; border:1px solid rgba(120,240,235,.20); background:linear-gradient(170deg, rgba(92,230,216,.12), rgba(255,255,255,.02)); box-shadow:0 40px 70px -45px rgba(0,0,0,.9);">
+        <span style="font-family:'Space Grotesk',sans-serif; font-size:44px; font-weight:700; color:#5ce6d8;">01</span>
+        <span style="font-size:34px; font-weight:700; line-height:1.55;">市場が未発達なので未経験から市場価値を作りやすい</span>
+      </div>
+      <div data-a="3" style="display:flex; flex-direction:column; justify-content:space-between; padding:44px 32px; box-sizing:border-box; border-radius:20px; border:1px solid rgba(120,240,235,.20); background:linear-gradient(170deg, rgba(92,230,216,.12), rgba(255,255,255,.02)); box-shadow:0 40px 70px -45px rgba(0,0,0,.9);">
+        <span style="font-family:'Space Grotesk',sans-serif; font-size:44px; font-weight:700; color:#5ce6d8;">02</span>
+        <span style="font-size:34px; font-weight:700; line-height:1.55;">技術だけでなく業務改善、DXの経験もできる</span>
+      </div>
+      <div data-a="4" style="display:flex; flex-direction:column; justify-content:space-between; padding:44px 32px; box-sizing:border-box; border-radius:20px; border:1px solid rgba(120,240,235,.20); background:linear-gradient(170deg, rgba(92,230,216,.12), rgba(255,255,255,.02)); box-shadow:0 40px 70px -45px rgba(0,0,0,.9);">
+        <span style="font-family:'Space Grotesk',sans-serif; font-size:44px; font-weight:700; color:#5ce6d8;">03</span>
+        <span style="font-size:34px; font-weight:700; line-height:1.55;">上流工程に関わりやすい</span>
+      </div>
+      <div data-a="5" style="display:flex; flex-direction:column; justify-content:space-between; padding:44px 32px; box-sizing:border-box; border-radius:20px; border:1px solid rgba(157,140,255,.24); background:linear-gradient(170deg, rgba(157,140,255,.12), rgba(255,255,255,.02)); box-shadow:0 40px 70px -45px rgba(0,0,0,.9);">
+        <span style="font-family:'Space Grotesk',sans-serif; font-size:44px; font-weight:700; color:#9d8cff;">04</span>
+        <span style="font-size:34px; font-weight:700; line-height:1.55;">PL・PMへのキャリアにつながりやすい</span>
+      </div>
+      <div data-a="6" style="display:flex; flex-direction:column; justify-content:space-between; padding:44px 32px; box-sizing:border-box; border-radius:20px; border:1px solid rgba(157,140,255,.24); background:linear-gradient(170deg, rgba(157,140,255,.12), rgba(255,255,255,.02)); box-shadow:0 40px 70px -45px rgba(0,0,0,.9);">
+        <span style="font-family:'Space Grotesk',sans-serif; font-size:44px; font-weight:700; color:#9d8cff;">05</span>
+        <span style="font-size:34px; font-weight:700; line-height:1.55;">AI時代にも繋がる</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="NowTechのキャリア" data-speaker-notes="NowTechでのキャリアの特徴です。" style="box-sizing:border-box; overflow:hidden; font-family:'Noto Sans JP',sans-serif; color:#eaf6f8; background:radial-gradient(1000px 700px at 100% 0%, rgba(157,140,255,.20), transparent 60%), #04090f;">
+  <div style="position:absolute; inset:0; padding:100px 110px 80px; box-sizing:border-box; display:flex; flex-direction:column;">
+    <h2 data-a="1" style="margin:0 0 20px; font-size:64px; font-weight:900;">NowTechのキャリア</h2>
+    <div data-w="1" style="height:2px; background:linear-gradient(90deg,#9d8cff,rgba(92,230,216,.2)); margin-bottom:60px;"></div>
+    <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:24px; flex:1;">
+      <div data-a="2" style="display:flex; flex-direction:column; justify-content:space-between; padding:44px 32px; box-sizing:border-box; border-radius:20px; border:1px solid rgba(157,140,255,.24); background:linear-gradient(170deg, rgba(157,140,255,.12), rgba(255,255,255,.02)); box-shadow:0 40px 70px -45px rgba(0,0,0,.9);">
+        <span style="font-family:'Space Grotesk',sans-serif; font-size:44px; font-weight:700; color:#9d8cff;">01</span>
+        <span style="font-size:34px; font-weight:700; line-height:1.55;">未経験から、成長市場に入れる</span>
+      </div>
+      <div data-a="3" style="display:flex; flex-direction:column; justify-content:space-between; padding:44px 32px; box-sizing:border-box; border-radius:20px; border:1px solid rgba(157,140,255,.24); background:linear-gradient(170deg, rgba(157,140,255,.12), rgba(255,255,255,.02)); box-shadow:0 40px 70px -45px rgba(0,0,0,.9);">
+        <span style="font-family:'Space Grotesk',sans-serif; font-size:44px; font-weight:700; color:#9d8cff;">02</span>
+        <span style="font-size:34px; font-weight:700; line-height:1.55;">成長速度が早い</span>
+      </div>
+      <div data-a="4" style="display:flex; flex-direction:column; justify-content:space-between; padding:44px 32px; box-sizing:border-box; border-radius:20px; border:1px solid rgba(157,140,255,.24); background:linear-gradient(170deg, rgba(157,140,255,.12), rgba(255,255,255,.02)); box-shadow:0 40px 70px -45px rgba(0,0,0,.9);">
+        <span style="font-family:'Space Grotesk',sans-serif; font-size:44px; font-weight:700; color:#9d8cff;">03</span>
+        <span style="font-size:34px; font-weight:700; line-height:1.55;">技術だけでなく仕事の進め方を学べる</span>
+      </div>
+      <div data-a="5" style="display:flex; flex-direction:column; justify-content:space-between; padding:44px 32px; box-sizing:border-box; border-radius:20px; border:1px solid rgba(120,240,235,.20); background:linear-gradient(170deg, rgba(92,230,216,.12), rgba(255,255,255,.02)); box-shadow:0 40px 70px -45px rgba(0,0,0,.9);">
+        <span style="font-family:'Space Grotesk',sans-serif; font-size:44px; font-weight:700; color:#5ce6d8;">04</span>
+        <span style="font-size:34px; font-weight:700; line-height:1.55;">リーダーを目指せる</span>
+      </div>
+      <div data-a="6" style="display:flex; flex-direction:column; justify-content:space-between; padding:44px 32px; box-sizing:border-box; border-radius:20px; border:1px solid rgba(120,240,235,.20); background:linear-gradient(170deg, rgba(92,230,216,.12), rgba(255,255,255,.02)); box-shadow:0 40px 70px -45px rgba(0,0,0,.9);">
+        <span style="font-family:'Space Grotesk',sans-serif; font-size:44px; font-weight:700; color:#5ce6d8;">05</span>
+        <span style="font-size:34px; font-weight:700; line-height:1.55;">会社づくりにも関われる</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="NowTechでのSTEP" data-speaker-notes="STEP1からSTEP5まで。STEP5は魔法使いです。" style="box-sizing:border-box; overflow:hidden; font-family:'Noto Sans JP',sans-serif; color:#eaf6f8; background:radial-gradient(1200px 800px at 50% 110%, rgba(92,230,216,.20), transparent 60%), #060e15;">
+  <div style="position:absolute; inset:0; padding:100px 110px 80px; box-sizing:border-box; display:flex; flex-direction:column;">
+    <h2 data-a="1" style="margin:0 0 20px; font-size:64px; font-weight:900;">NowTechでのSTEP</h2>
+    <div data-w="1" style="height:2px; background:linear-gradient(90deg,#5ce6d8,rgba(157,140,255,.2)); margin-bottom:80px;"></div>
+    <div style="position:relative; display:grid; grid-template-columns:repeat(5,1fr); gap:28px; flex:1; align-items:stretch;">
+      <div data-w="1" style="position:absolute; left:0; right:0; top:31px; height:2px; z-index:0; background:linear-gradient(90deg,rgba(92,230,216,.15),#5ce6d8,#9d8cff);"></div>
+      <div data-a="2" style="display:flex; flex-direction:column; gap:38px;">
+        <div style="height:64px; display:flex; align-items:center; justify-content:center; position:relative; z-index:1;"><span style="width:64px; height:64px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-size:26px; font-weight:700; color:#04090f; background:#5ce6d8; box-shadow:0 0 36px rgba(92,230,216,.55);">01</span></div>
+        <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:22px; padding:44px 30px; box-sizing:border-box; border-radius:20px; border:1px solid rgba(120,240,235,.20); background:linear-gradient(170deg, rgba(92,230,216,.10), rgba(255,255,255,.02)); text-align:center;">
+          <span style="font-family:'Space Grotesk',sans-serif; font-size:26px; letter-spacing:.2em; color:rgba(234,246,248,.5);">STEP 1</span>
+          <span style="font-size:38px; font-weight:700; line-height:1.5;">研修終わりの新人</span>
+        </div>
+      </div>
+      <div data-a="3" style="display:flex; flex-direction:column; gap:38px;">
+        <div style="height:64px; display:flex; align-items:center; justify-content:center; position:relative; z-index:1;"><span style="width:64px; height:64px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-size:26px; font-weight:700; color:#04090f; background:#5ce6d8; box-shadow:0 0 36px rgba(92,230,216,.55);">02</span></div>
+        <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:22px; padding:44px 30px; box-sizing:border-box; border-radius:20px; border:1px solid rgba(120,240,235,.20); background:linear-gradient(170deg, rgba(92,230,216,.10), rgba(255,255,255,.02)); text-align:center;">
+          <span style="font-family:'Space Grotesk',sans-serif; font-size:26px; letter-spacing:.2em; color:rgba(234,246,248,.5);">STEP 2</span>
+          <span style="font-size:38px; font-weight:700; line-height:1.5;">1人前のエンジニア</span>
+        </div>
+      </div>
+      <div data-a="4" style="display:flex; flex-direction:column; gap:38px;">
+        <div style="height:64px; display:flex; align-items:center; justify-content:center; position:relative; z-index:1;"><span style="width:64px; height:64px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-size:26px; font-weight:700; color:#04090f; background:#7fddec; box-shadow:0 0 36px rgba(127,221,236,.5);">03</span></div>
+        <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:22px; padding:44px 30px; box-sizing:border-box; border-radius:20px; border:1px solid rgba(120,240,235,.20); background:linear-gradient(170deg, rgba(92,230,216,.10), rgba(255,255,255,.02)); text-align:center;">
+          <span style="font-family:'Space Grotesk',sans-serif; font-size:26px; letter-spacing:.2em; color:rgba(234,246,248,.5);">STEP 3</span>
+          <span style="font-size:38px; font-weight:700; line-height:1.5;">リーダー補佐</span>
+        </div>
+      </div>
+      <div data-a="5" style="display:flex; flex-direction:column; gap:38px;">
+        <div style="height:64px; display:flex; align-items:center; justify-content:center; position:relative; z-index:1;"><span style="width:64px; height:64px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-size:26px; font-weight:700; color:#04090f; background:#9d8cff; box-shadow:0 0 36px rgba(157,140,255,.55);">04</span></div>
+        <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:22px; padding:44px 30px; box-sizing:border-box; border-radius:20px; border:1px solid rgba(157,140,255,.24); background:linear-gradient(170deg, rgba(157,140,255,.10), rgba(255,255,255,.02)); text-align:center;">
+          <span style="font-family:'Space Grotesk',sans-serif; font-size:26px; letter-spacing:.2em; color:rgba(234,246,248,.5);">STEP 4</span>
+          <span style="font-size:38px; font-weight:700; line-height:1.5;">リーダー</span>
+        </div>
+      </div>
+      <div data-a="6" style="display:flex; flex-direction:column; gap:38px;">
+        <div style="height:64px; display:flex; align-items:center; justify-content:center; position:relative; z-index:1;"><span style="width:64px; height:64px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-size:26px; font-weight:700; color:#eaf6f8; background:transparent; border:2px dashed rgba(157,140,255,.7); animation:pulseGlow 3s ease-in-out infinite;">05</span></div>
+        <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:22px; padding:44px 30px; box-sizing:border-box; border-radius:20px; border:1px dashed rgba(157,140,255,.40); background:linear-gradient(170deg, rgba(157,140,255,.08), rgba(255,255,255,.02)); text-align:center;">
+          <span style="font-family:'Space Grotesk',sans-serif; font-size:26px; letter-spacing:.2em; color:rgba(234,246,248,.5);">STEP 5</span>
+          <span style="font-size:38px; font-weight:700; line-height:1.5;">魔法使い</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="魔法使い制度" data-speaker-notes="STEP5の魔法使いはランク制度です。見習い魔法使いからグランドマスターまで、ランクが上がると昇給します。" style="box-sizing:border-box; overflow:hidden; font-family:'Noto Sans JP',sans-serif; color:#eaf6f8; background:radial-gradient(1100px 800px at 20% 0%, rgba(157,140,255,.26), transparent 60%), radial-gradient(900px 700px at 100% 100%, rgba(92,230,216,.18), transparent 60%), #04090f;">
+  <div style="position:absolute; inset:0; overflow:hidden;">
+    <div style="position:absolute; left:50%; top:-380px; width:1300px; height:1300px; margin-left:-650px; border-radius:50%; border:1px dashed rgba(157,140,255,.20); animation:spinSlow 58s linear infinite;"></div>
+    <div style="position:absolute; right:120px; bottom:-120px; width:520px; height:520px; border-radius:50%; background:radial-gradient(circle at 40% 35%, rgba(157,140,255,.35), transparent 68%); animation:floatY 14s ease-in-out infinite;"></div>
+  </div>
+  <div style="position:absolute; inset:0; padding:90px 110px 80px; box-sizing:border-box; display:flex; flex-direction:column;">
+    <div style="display:flex; align-items:flex-end; justify-content:space-between; gap:60px;">
+      <h2 data-m="1" style="margin:0; font-size:88px; line-height:1.2; font-weight:900; letter-spacing:-.02em;"><span style="background:linear-gradient(100deg,#eaf6f8,#9d8cff 55%,#5ce6d8); -webkit-background-clip:text; background-clip:text; color:transparent;">魔法使い制度</span></h2>
+      <p data-a="2" style="margin:0 0 10px; font-size:32px; line-height:1.7; color:rgba(234,246,248,.72); max-width:700px; text-wrap:pretty;">見習い魔法使いからグランドマスターまで、ランクが上がっていきます。ランクが上がると昇給します。</p>
+    </div>
+    <div data-w="1" style="height:2px; background:linear-gradient(90deg,#9d8cff,rgba(92,230,216,.25)); margin:44px 0 52px;"></div>
+    <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:26px; flex:1; align-items:end;">
+      <div data-a="2" style="align-self:end; display:flex; flex-direction:column; gap:26px; min-height:330px; padding:36px 28px; box-sizing:border-box; border-radius:22px; border:1px solid rgba(157,140,255,.22); background:linear-gradient(170deg, rgba(157,140,255,.10), rgba(255,255,255,.02)); box-shadow:0 50px 80px -50px rgba(0,0,0,.95);">
+        <div style="width:88px; height:88px; border-radius:50%; border:2px solid rgba(157,140,255,.45); display:flex; align-items:center; justify-content:center; font-size:26px; color:#9d8cff;">◆</div>
+        <span style="font-family:'Space Grotesk',sans-serif; font-size:24px; letter-spacing:.2em; color:rgba(234,246,248,.45);">RANK 01</span>
+        <span style="font-size:34px; font-weight:900; line-height:1.4;">見習い<br>魔法使い</span>
+      </div>
+      <div data-a="3" style="align-self:end; display:flex; flex-direction:column; gap:26px; min-height:378px; padding:36px 28px; box-sizing:border-box; border-radius:22px; border:1px solid rgba(157,140,255,.26); background:linear-gradient(170deg, rgba(157,140,255,.12), rgba(255,255,255,.02)); box-shadow:0 50px 80px -50px rgba(0,0,0,.95);">
+        <div style="width:88px; height:88px; border-radius:50%; border:2px solid rgba(157,140,255,.55); display:flex; align-items:center; justify-content:center; font-size:26px; letter-spacing:2px; color:#9d8cff;">◆◆</div>
+        <span style="font-family:'Space Grotesk',sans-serif; font-size:24px; letter-spacing:.2em; color:rgba(234,246,248,.45);">RANK 02</span>
+        <span style="font-size:34px; font-weight:900; line-height:1.4;">魔法使い</span>
+      </div>
+      <div data-a="4" style="align-self:end; display:flex; flex-direction:column; gap:26px; min-height:426px; padding:36px 28px; box-sizing:border-box; border-radius:22px; border:1px solid rgba(157,140,255,.34); background:linear-gradient(170deg, rgba(157,140,255,.16), rgba(255,255,255,.02)); box-shadow:0 50px 80px -50px rgba(0,0,0,.95);">
+        <div style="width:88px; height:88px; border-radius:50%; border:2px solid rgba(157,140,255,.7); box-shadow:0 0 30px rgba(157,140,255,.35); display:flex; align-items:center; justify-content:center; font-size:24px; letter-spacing:2px; color:#b7a9ff;">◆◆◆</div>
+        <span style="font-family:'Space Grotesk',sans-serif; font-size:24px; letter-spacing:.2em; color:rgba(234,246,248,.45);">RANK 03</span>
+        <span style="font-size:34px; font-weight:900; line-height:1.4;">上級<br>魔法使い</span>
+      </div>
+      <div data-a="5" style="align-self:end; display:flex; flex-direction:column; gap:26px; min-height:474px; padding:36px 28px; box-sizing:border-box; border-radius:22px; border:1px solid rgba(120,240,235,.34); background:linear-gradient(170deg, rgba(92,230,216,.16), rgba(255,255,255,.02)); box-shadow:0 50px 80px -50px rgba(0,0,0,.95);">
+        <div style="width:88px; height:88px; border-radius:50%; border:2px solid rgba(92,230,216,.75); box-shadow:0 0 34px rgba(92,230,216,.40); display:flex; align-items:center; justify-content:center; font-size:22px; letter-spacing:1px; color:#5ce6d8;">◆◆◆◆</div>
+        <span style="font-family:'Space Grotesk',sans-serif; font-size:24px; letter-spacing:.2em; color:rgba(234,246,248,.45);">RANK 04</span>
+        <span style="font-size:34px; font-weight:900; line-height:1.4;">マスター</span>
+      </div>
+      <div data-a="6" style="align-self:end; display:flex; flex-direction:column; gap:26px; min-height:522px; padding:36px 28px; box-sizing:border-box; border-radius:22px; border:1px solid rgba(92,230,216,.55); background:linear-gradient(170deg, rgba(92,230,216,.22), rgba(157,140,255,.10)); box-shadow:0 60px 90px -50px rgba(0,0,0,.95), 0 0 70px -20px rgba(92,230,216,.45), inset 0 1px 0 rgba(255,255,255,.18);">
+        <div style="width:88px; height:88px; border-radius:50%; border:2px solid #5ce6d8; box-shadow:0 0 44px rgba(92,230,216,.6); display:flex; align-items:center; justify-content:center; font-size:20px; color:#eaf6f8; animation:pulseGlow 3s ease-in-out infinite;">◆◆◆◆◆</div>
+        <span style="font-family:'Space Grotesk',sans-serif; font-size:24px; letter-spacing:.2em; color:rgba(234,246,248,.55);">RANK 05</span>
+        <span style="font-size:34px; font-weight:900; line-height:1.4;">グランド<br>マスター</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="章 最後に？" data-speaker-notes="最後にお伝えしたいことです。" style="box-sizing:border-box; overflow:hidden; font-family:'Noto Sans JP',sans-serif; color:#eaf6f8; background:radial-gradient(900px 700px at 20% 50%, rgba(157,140,255,.24), transparent 60%), #04090f;">
+  <div style="position:absolute; inset:0; overflow:hidden;">
+    <div style="position:absolute; left:44%; top:-220px; width:1100px; height:1100px; border-radius:50%; border:1px solid rgba(92,230,216,.20); animation:spinSlow 60s linear infinite;"></div>
+    <div style="position:absolute; right:180px; bottom:120px; width:300px; height:300px; border-radius:50%; background:radial-gradient(circle at 40% 35%, rgba(157,140,255,.42), transparent 68%); animation:floatY 13s ease-in-out infinite;"></div>
+  </div>
+  <div style="position:absolute; inset:0; padding:100px 110px 80px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; gap:36px;">
+    <span data-a="1" style="font-family:'Space Grotesk',sans-serif; font-size:200px; line-height:1; font-weight:700; color:transparent; -webkit-text-stroke:2px rgba(157,140,255,.60);">04</span>
+    <h2 data-m="2" style="margin:0; font-size:104px; line-height:1.2; font-weight:900; letter-spacing:-.02em;"><span>最後に？</span></h2>
+  </div>
+</section>
+
+<section data-label="求める人物像" data-speaker-notes="求める人物像は4つです。" style="box-sizing:border-box; overflow:hidden; font-family:'Noto Sans JP',sans-serif; color:#eaf6f8; background:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px) 0 0/80px 80px, linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px) 0 0/80px 80px, radial-gradient(1000px 700px at 100% 100%, rgba(92,230,216,.20), transparent 60%), #060e15;">
+  <div style="position:absolute; inset:0; padding:100px 110px 80px; box-sizing:border-box; display:flex; flex-direction:column;">
+    <h2 data-a="1" style="margin:0 0 20px; font-size:64px; font-weight:900;">求める人物像</h2>
+    <div data-w="1" style="height:2px; background:linear-gradient(90deg,#5ce6d8,rgba(157,140,255,.2)); margin-bottom:64px;"></div>
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:32px; flex:1;">
+      <div data-a="2" style="display:flex; flex-direction:column; justify-content:space-between; padding:48px 38px; box-sizing:border-box; border-radius:22px; border:1px solid rgba(120,240,235,.22); background:linear-gradient(165deg, rgba(92,230,216,.12), rgba(255,255,255,.02)); box-shadow:0 50px 80px -45px rgba(0,0,0,.95); transform:perspective(1400px) rotateY(3deg);">
+        <span style="font-family:'Space Grotesk',sans-serif; font-size:28px; letter-spacing:.2em; color:rgba(234,246,248,.45);">01</span>
+        <div style="display:flex; flex-direction:column; gap:22px;">
+          <span style="font-size:44px; font-weight:700; line-height:1.4;">ベンチャー思考</span>
+          <span style="font-size:30px; line-height:1.7; color:rgba(234,246,248,.70);">変化を楽しみ自ら動く</span>
+        </div>
+      </div>
+      <div data-a="3" style="display:flex; flex-direction:column; justify-content:space-between; padding:48px 38px; box-sizing:border-box; border-radius:22px; border:1px solid rgba(120,240,235,.22); background:linear-gradient(165deg, rgba(92,230,216,.12), rgba(255,255,255,.02)); box-shadow:0 50px 80px -45px rgba(0,0,0,.95); transform:perspective(1400px) rotateY(1deg);">
+        <span style="font-family:'Space Grotesk',sans-serif; font-size:28px; letter-spacing:.2em; color:rgba(234,246,248,.45);">02</span>
+        <div style="display:flex; flex-direction:column; gap:22px;">
+          <span style="font-size:44px; font-weight:700; line-height:1.4;">リーダー志向</span>
+          <span style="font-size:30px; line-height:1.7; color:rgba(234,246,248,.70);">周囲を巻き込みチームを導く</span>
+        </div>
+      </div>
+      <div data-a="4" style="display:flex; flex-direction:column; justify-content:space-between; padding:48px 38px; box-sizing:border-box; border-radius:22px; border:1px solid rgba(157,140,255,.26); background:linear-gradient(165deg, rgba(157,140,255,.12), rgba(255,255,255,.02)); box-shadow:0 50px 80px -45px rgba(0,0,0,.95); transform:perspective(1400px) rotateY(-1deg);">
+        <span style="font-family:'Space Grotesk',sans-serif; font-size:28px; letter-spacing:.2em; color:rgba(234,246,248,.45);">03</span>
+        <div style="display:flex; flex-direction:column; gap:22px;">
+          <span style="font-size:44px; font-weight:700; line-height:1.4;">率先垂範</span>
+          <span style="font-size:30px; line-height:1.7; color:rgba(234,246,248,.70);">まず自分がやってみせる</span>
+        </div>
+      </div>
+      <div data-a="5" style="display:flex; flex-direction:column; justify-content:space-between; padding:48px 38px; box-sizing:border-box; border-radius:22px; border:1px solid rgba(157,140,255,.26); background:linear-gradient(165deg, rgba(157,140,255,.12), rgba(255,255,255,.02)); box-shadow:0 50px 80px -45px rgba(0,0,0,.95); transform:perspective(1400px) rotateY(-3deg);">
+        <span style="font-family:'Space Grotesk',sans-serif; font-size:28px; letter-spacing:.2em; color:rgba(234,246,248,.45);">04</span>
+        <div style="display:flex; flex-direction:column; gap:22px;">
+          <span style="font-size:44px; font-weight:700; line-height:1.4;">楽しむ力</span>
+          <span style="font-size:30px; line-height:1.7; color:rgba(234,246,248,.70);">困難も前向きに楽しめる</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section data-label="メッセージ" data-speaker-notes="ここは自分の言葉で。個人戦ではなくみんなで乗り越えていきたいです。" style="box-sizing:border-box; overflow:hidden; font-family:'Noto Sans JP',sans-serif; color:#eaf6f8; background:radial-gradient(1200px 900px at 20% 110%, rgba(92,230,216,.22), transparent 60%), radial-gradient(900px 700px at 100% 0%, rgba(157,140,255,.20), transparent 60%), #04090f;">
+  <div style="position:absolute; inset:0; overflow:hidden;">
+    <div style="position:absolute; right:-200px; top:-160px; width:760px; height:760px; border-radius:50%; border:1px solid rgba(92,230,216,.16); animation:spinSlow 52s linear infinite;"></div>
+  </div>
+  <div style="position:absolute; inset:0; padding:110px 110px 90px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; gap:46px;">
+    <p data-a="1" style="margin:0; font-size:44px; line-height:1.75; max-width:1560px; text-wrap:pretty;">NowTechは設立1年ちょっとの会社ですが、市場の追い風もあり日々成長しています。</p>
+    <p data-a="2" style="margin:0; font-size:40px; line-height:1.8; max-width:1560px; color:rgba(234,246,248,.80); text-wrap:pretty;">目指している目標が「国内No.1」なので、大変なことも多いですが個人戦ではなくみんなで乗り越えて行きたいと考えています。</p>
+    <p data-a="3" style="margin:0; font-size:52px; font-weight:700; color:#5ce6d8;">是非、力を貸してください。</p>
+  </div>
+</section>
+
+</x-import>
+</x-dc>
+</body>
+</html>
